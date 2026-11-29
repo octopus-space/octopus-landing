@@ -524,11 +524,16 @@ export default () => {
   }, [AssetsInfo, asset, bridgeType]);
 
   const mintPausedMessage = useMemo(() => {
+    if (asset && asset.isEnableMint === false && asset.mintPausedMessage) {
+      return asset.mintPausedMessage;
+    }
     return (
       AssetsInfo?.mintPausedMessage ||
-      "该功能暂时关闭，重开时间请留意官方公告"
+      (asset && asset.isEnableMint === false && asset.network === "BTC"
+        ? "WBTC 兑换维护中，暂停 BTC → MVC 跨链"
+        : "该功能暂时关闭，重开时间请留意官方公告")
     );
-  }, [AssetsInfo]);
+  }, [AssetsInfo, asset]);
 
   const mint = async () => {
     if (isMintPaused) {

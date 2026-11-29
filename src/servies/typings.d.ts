@@ -7,6 +7,7 @@ declare namespace API {
     feeRateNumeratorRedeem: number;
     isEnableMint: boolean;
     isEnableRedeem: boolean;
+    mintPausedMessage?: string;
     isBeta?: boolean;
     network: "BTC" | "MRC20" | string;
     originName: string;
