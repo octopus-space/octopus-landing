@@ -2042,8 +2042,11 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
     return Boolean((AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPaused) || asset && asset.isEnableMint === false);
   }, [AssetsInfo, asset, bridgeType]);
   var mintPausedMessage = (0,react.useMemo)(function () {
-    return (AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPausedMessage) || "该功能暂时关闭，重开时间请留意官方公告";
-  }, [AssetsInfo]);
+    if (asset && asset.isEnableMint === false && asset.mintPausedMessage) {
+      return asset.mintPausedMessage;
+    }
+    return (AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPausedMessage) || (asset && asset.isEnableMint === false && asset.network === "BTC" ? "WBTC 兑换维护中，暂停 BTC → MVC 跨链" : "该功能暂时关闭，重开时间请留意官方公告");
+  }, [AssetsInfo, asset]);
   var mint = /*#__PURE__*/function () {
     var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regeneratorRuntime_default()().mark(function _callee4() {
       var _yield$checkWalletAdd2, status, addrErr, addressInfo, addressType, errMsg;
