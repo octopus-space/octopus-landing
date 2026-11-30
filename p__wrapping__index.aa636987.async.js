@@ -173,7 +173,7 @@ var Popup = function Popup(_ref) {
 
 /***/ }),
 
-/***/ 72869:
+/***/ 94816:
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -205,6 +205,8 @@ var grid = __webpack_require__(40372);
 var theme = __webpack_require__(59522);
 // EXTERNAL MODULE: ./node_modules/antd/es/message/index.js + 12 modules
 var message = __webpack_require__(49110);
+// EXTERNAL MODULE: ./node_modules/antd/es/alert/index.js + 4 modules
+var es_alert = __webpack_require__(98695);
 // EXTERNAL MODULE: ./node_modules/antd/es/segmented/index.js + 3 modules
 var segmented = __webpack_require__(41654);
 // EXTERNAL MODULE: ./node_modules/antd/es/card/index.js + 4 modules
@@ -219,8 +221,6 @@ var dropdown = __webpack_require__(3253);
 var input_number = __webpack_require__(49625);
 // EXTERNAL MODULE: ./node_modules/antd/es/tooltip/index.js + 8 modules
 var tooltip = __webpack_require__(3618);
-// EXTERNAL MODULE: ./node_modules/antd/es/alert/index.js + 4 modules
-var es_alert = __webpack_require__(98695);
 // EXTERNAL MODULE: ./node_modules/@ant-design/icons/es/icons/DownOutlined.js + 1 modules
 var DownOutlined = __webpack_require__(75389);
 // EXTERNAL MODULE: ./node_modules/@ant-design/icons/es/icons/EditOutlined.js + 1 modules
@@ -1230,60 +1230,8 @@ const SvgCheckFill = (props) => /* @__PURE__ */ check_fill_React.createElement("
   });
 });
 __webpack_require__.dn(SuccessModel);
-;// ./src/components/SelectNet/index.less
-// extracted by mini-css-extract-plugin
-
 // EXTERNAL MODULE: ./node_modules/antd/es/tag/index.js + 5 modules
 var tag = __webpack_require__(46654);
-;// ./src/components/SelectNet/index.tsx
-
-
-
-
-
-
-/* harmony default export */ var SelectNet = (function (_ref) {
-  var onChange = _ref.onChange,
-    defalutChain = _ref.defalutChain;
-  var _useModel = (0,_umi_production_exports.useModel)("wrapping"),
-    chains = _useModel.chains;
-  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-    className: "selectNetWrap",
-    children: chains.map(function (item) {
-      return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-        className: "item ".concat((defalutChain === null || defalutChain === void 0 ? void 0 : defalutChain.key) === item.key ? 'active' : ''),
-        onClick: function onClick() {
-          return onChange(item);
-        },
-        children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_TokenIcon, {
-          src: item.icon,
-          symbol: item.label,
-          size: 30
-        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
-          className: "name",
-          style: {
-            position: 'relative'
-          },
-          children: [item.label, item.key !== 'btc' && /*#__PURE__*/(0,jsx_runtime.jsx)(tag/* default */.A, {
-            bordered: false,
-            style: {
-              borderRadius: 6,
-              fontSize: 8,
-              lineHeight: '12px',
-              position: 'absolute',
-              left: 0,
-              bottom: -12,
-              color: '#F7931A',
-              background: 'rgba(247, 147, 26, 0.2)'
-            },
-            children: "Bitcoin sidechain"
-          })]
-        })]
-      }, item.key);
-    })
-  });
-});
-__webpack_require__.dn(SelectNet);
 ;// ./src/assets/switch.svg
 /* unused harmony import specifier */ var switch_React;
 var switch_defProp = Object.defineProperty;
@@ -1314,8 +1262,7 @@ const SvgSwitch = (props) => /* @__PURE__ */ switch_React.createElement("svg", s
 
 
 
-
-
+var METAID_BRIDGE_URL = "https://metaid.market/bridge";
 /* harmony default export */ var SwitchChain = (function () {
   var _theme$useToken = theme/* default */.A.useToken(),
     _theme$useToken$token = _theme$useToken.token,
@@ -1323,30 +1270,22 @@ const SvgSwitch = (props) => /* @__PURE__ */ switch_React.createElement("svg", s
     borderRadius = _theme$useToken$token.borderRadius;
   var _useModel = (0,_umi_production_exports.useModel)("wrapping"),
     fromChain = _useModel.fromChain,
-    toChain = _useModel.toChain,
-    setChainType = _useModel.setChainType,
-    chainType = _useModel.chainType,
-    setFromChain = _useModel.setFromChain,
-    setToChain = _useModel.setToChain,
-    resetInput = _useModel.resetInput;
-  var switchChain = function switchChain() {
-    var _from = fromChain;
-    var _to = toChain;
-    setToChain(_from);
-    setFromChain(_to);
-    resetInput();
-  };
-  var handleChainChange = function handleChainChange(chainType, chain) {
-    if (chainType === "from") {
-      if (fromChain.key !== chain.key) {
-        switchChain();
-      }
-    }
-    if (chainType === "to") {
-      if (toChain.key !== chain.key) {
-        switchChain();
-      }
-    }
+    toChain = _useModel.toChain;
+  var notifySunsetRedeemOnly = function notifySunsetRedeemOnly() {
+    message/* default */.Ay.info({
+      content: /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
+        children: ["Octopus Bridge is in redeem-only sunset mode (MVC \u2192 BTC). For BTC \u2192 MVC bridging (MBTC & MRC20), please use", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("a", {
+          href: METAID_BRIDGE_URL,
+          target: "_blank",
+          rel: "noreferrer",
+          style: {
+            textDecoration: "underline"
+          },
+          children: "metaid.market/bridge"
+        }), "."]
+      }),
+      duration: 5
+    });
   };
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
     className: "chains",
@@ -1354,147 +1293,102 @@ const SvgSwitch = (props) => /* @__PURE__ */ switch_React.createElement("svg", s
       className: "from chain",
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
         className: "label",
-        children: "From"
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(dropdown/* default */.A, {
-        dropdownRender: function dropdownRender() {
-          return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-            style: {
-              marginTop: -100,
-              paddingTop: 100
-            },
-            onMouseLeave: function onMouseLeave() {
-              return setChainType(undefined);
-            },
-            children: /*#__PURE__*/(0,jsx_runtime.jsx)(SelectNet, {
-              defalutChain: fromChain,
-              onChange: function onChange(chain) {
-                handleChainChange("from", chain);
-                setChainType(undefined);
-              }
-            })
-          });
+        children: "From (Redeem Only)"
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(es_button/* default */.A, {
+        type: "text",
+        className: "selectWrap",
+        style: {
+          background: colorBgBase,
+          borderRadius: borderRadius,
+          cursor: "default"
         },
-        open: chainType === "from",
-        children: /*#__PURE__*/(0,jsx_runtime.jsx)(es_button/* default */.A, {
-          type: "text",
-          className: "selectWrap",
+        onClick: notifySunsetRedeemOnly,
+        children: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
           style: {
-            background: colorBgBase,
-            borderRadius: borderRadius
+            display: "flex",
+            alignItems: "center"
           },
-          onClick: function onClick() {
-            setChainType("from");
-          },
-          children: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_TokenIcon, {
+            size: 30,
+            src: fromChain.icon,
+            symbol: fromChain.label
+          }), /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
             style: {
-              display: "flex",
-              alignItems: "center"
+              margin: "0 10px 0 5px",
+              position: "relative"
             },
-            children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_TokenIcon, {
-              size: 30,
-              src: fromChain.icon,
-              symbol: fromChain.label
-            }), /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
+            children: [fromChain.label, fromChain.key !== "btc" && /*#__PURE__*/(0,jsx_runtime.jsx)(tag/* default */.A, {
+              bordered: false,
               style: {
-                margin: "0 10px 0 5px",
-                position: 'relative'
+                borderRadius: 6,
+                fontSize: 8,
+                lineHeight: "12px",
+                position: "absolute",
+                left: 0,
+                bottom: -12,
+                color: "#F7931A",
+                background: "rgba(247, 147, 26, 0.2)"
               },
-              children: [fromChain.label, fromChain.key !== 'btc' && /*#__PURE__*/(0,jsx_runtime.jsx)(tag/* default */.A, {
-                bordered: false,
-                style: {
-                  borderRadius: 6,
-                  fontSize: 8,
-                  lineHeight: '12px',
-                  position: 'absolute',
-                  left: 0,
-                  bottom: -12,
-                  color: '#F7931A',
-                  background: 'rgba(247, 147, 26, 0.2)'
-                },
-                children: "Bitcoin sidechain"
-              })]
-            }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-              className: chainType == "from" ? "spanRotate" : "spanReset",
-              children: /*#__PURE__*/(0,jsx_runtime.jsx)(DownOutlined/* default */.A, {})
+              children: "Bitcoin sidechain"
             })]
-          })
+          })]
         })
       })]
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("img", {
-      src: assets_switch,
-      alt: "",
-      className: "switchIcon",
-      onClick: switchChain
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(tooltip/* default */.A, {
+      title: "Redeem-only mode (MVC \u2192 BTC). Use metaid.market/bridge for BTC \u2192 MVC.",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)("img", {
+        src: assets_switch,
+        alt: "Redeem only",
+        className: "switchIcon",
+        style: {
+          opacity: 0.45,
+          cursor: "not-allowed"
+        },
+        onClick: notifySunsetRedeemOnly
+      })
     }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
       className: "to chain",
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
         className: "label",
         children: "To"
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(dropdown/* default */.A, {
-        dropdownRender: function dropdownRender() {
-          return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-            style: {
-              marginTop: -100,
-              paddingTop: 100
-            },
-            onMouseLeave: function onMouseLeave() {
-              return setChainType(undefined);
-            },
-            children: /*#__PURE__*/(0,jsx_runtime.jsx)(SelectNet, {
-              defalutChain: toChain,
-              onChange: function onChange(chain) {
-                handleChainChange("to", chain);
-                setChainType(undefined);
-              }
-            })
-          });
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(es_button/* default */.A, {
+        type: "text",
+        className: "selectWrap",
+        style: {
+          background: colorBgBase,
+          borderRadius: borderRadius,
+          cursor: "default"
         },
-        open: chainType === "to",
-        placement: "bottomLeft",
-        autoAdjustOverflow: false,
-        children: /*#__PURE__*/(0,jsx_runtime.jsx)(es_button/* default */.A, {
-          type: "text",
-          className: "selectWrap",
+        onClick: notifySunsetRedeemOnly,
+        children: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
           style: {
-            background: colorBgBase,
-            borderRadius: borderRadius
+            display: "flex",
+            alignItems: "center"
           },
-          onClick: function onClick() {
-            setChainType("to");
-          },
-          children: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_TokenIcon, {
+            size: 30,
+            src: toChain.icon,
+            symbol: toChain.label
+          }), /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
             style: {
-              display: "flex",
-              alignItems: "center"
+              margin: "0 10px 0 5px",
+              position: "relative"
             },
-            children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_TokenIcon, {
-              size: 30,
-              src: toChain.icon,
-              symbol: toChain.label
-            }), /*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
+            children: [toChain.label, toChain.key !== "btc" && /*#__PURE__*/(0,jsx_runtime.jsx)(tag/* default */.A, {
+              bordered: false,
               style: {
-                margin: "0 10px 0 5px",
-                position: 'relative'
+                borderRadius: 6,
+                fontSize: 8,
+                lineHeight: "12px",
+                position: "absolute",
+                left: 0,
+                bottom: -12,
+                color: "#F7931A",
+                background: "rgba(247, 147, 26, 0.2)"
               },
-              children: [toChain.label, toChain.key !== 'btc' && /*#__PURE__*/(0,jsx_runtime.jsx)(tag/* default */.A, {
-                bordered: false,
-                style: {
-                  borderRadius: 6,
-                  fontSize: 8,
-                  lineHeight: '12px',
-                  position: 'absolute',
-                  left: 0,
-                  bottom: -12,
-                  color: '#F7931A',
-                  background: 'rgba(247, 147, 26, 0.2)'
-                },
-                children: "Bitcoin sidechain"
-              })]
-            }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-              className: chainType == "to" ? "spanRotate" : "spanReset",
-              children: /*#__PURE__*/(0,jsx_runtime.jsx)(DownOutlined/* default */.A, {})
+              children: "Bitcoin sidechain"
             })]
-          })
+          })]
         })
       })]
     })]
@@ -2037,16 +1931,16 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
       return _ref2.apply(this, arguments);
     };
   }();
+
+  // Full Sunset Mode on octopus.space: ALL BTC -> MVC minting (BTC & MRC20) is permanently disabled.
+  // Only MVC -> BTC redemption (WBTC -> BTC and legacy MVC FT -> MRC20) remains open here.
   var isMintPaused = (0,react.useMemo)(function () {
-    if (bridgeType !== "mint") return false;
-    return Boolean((AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPaused) || asset && asset.isEnableMint === false);
-  }, [AssetsInfo, asset, bridgeType]);
+    if (bridgeType === "mint") return true;
+    return false;
+  }, [bridgeType]);
   var mintPausedMessage = (0,react.useMemo)(function () {
-    if (asset && asset.isEnableMint === false && asset.mintPausedMessage) {
-      return asset.mintPausedMessage;
-    }
-    return (AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPausedMessage) || (asset && asset.isEnableMint === false && asset.network === "BTC" ? "WBTC 兑换维护中，暂停 BTC → MVC 跨链" : "该功能暂时关闭，重开时间请留意官方公告");
-  }, [AssetsInfo, asset]);
+    return (AssetsInfo === null || AssetsInfo === void 0 ? void 0 : AssetsInfo.mintPausedMessage) || "Octopus Bridge is in redeem-only sunset mode. All BTC → MVC bridging has migrated to metaid.market/bridge.";
+  }, [AssetsInfo]);
   var mint = /*#__PURE__*/function () {
     var _ref3 = asyncToGenerator_default()( /*#__PURE__*/regeneratorRuntime_default()().mark(function _callee4() {
       var _yield$checkWalletAdd2, status, addrErr, addressInfo, addressType, errMsg;
@@ -2222,7 +2116,53 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
   };
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
     className: "wrapPage",
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(segmented/* default */.A, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(es_alert/* default */.A, {
+      type: "warning",
+      showIcon: true,
+      style: {
+        maxWidth: 580,
+        width: "100%",
+        margin: "0 auto 16px",
+        borderRadius: 12,
+        background: "rgba(247, 147, 26, 0.12)",
+        border: "1px solid rgba(247, 147, 26, 0.45)"
+      },
+      message: /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+        style: {
+          fontWeight: 600,
+          color: "#FFD180"
+        },
+        children: "Octopus Bridge Sunset Notice \u2014 Redeem-Only Mode (MVC \u2192 BTC)"
+      }),
+      description: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        style: {
+          color: "rgba(255,255,255,0.85)",
+          fontSize: 13,
+          lineHeight: 1.55
+        },
+        children: ["All ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "BTC \u2192 MVC"
+        }), " bridging (including ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "BTC \u2192 MBTC"
+        }), " and all ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "MRC20"
+        }), " assets) has permanently migrated to", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("a", {
+          href: "https://metaid.market/bridge",
+          target: "_blank",
+          rel: "noreferrer",
+          style: {
+            color: "#d4f66b",
+            fontWeight: 600,
+            textDecoration: "underline"
+          },
+          children: "metaid.market/bridge"
+        }), ". Existing ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "WBTC"
+        }), " holders can continue redeeming ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "WBTC \u2192 BTC (1:1)"
+        }), " safely on this page."]
+      })
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(segmented/* default */.A, {
       className: "protocolSegmented",
       value: protocolType,
       onChange: function onChange(value) {
@@ -2240,7 +2180,7 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
         spinning: !AssetsInfo,
         children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
           className: "title",
-          children: ["Wrapping", /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          children: ["Legacy Redemption (MVC \u2192 BTC)", /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
             className: "imgwrap",
             style: {
               background: colorBgBase,

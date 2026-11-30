@@ -115,14 +115,11 @@ const SvgBgCricle = (props) => /* @__PURE__ */ bgCricle_React.createElement("svg
 ;// ./src/components/HomePage1/index.less
 // extracted by mini-css-extract-plugin
 
-// EXTERNAL MODULE: ./node_modules/antd/es/message/index.js + 12 modules
-var message = __webpack_require__(49110);
 // EXTERNAL MODULE: ./src/.umi-production/exports.ts + 33 modules
 var _umi_production_exports = __webpack_require__(46297);
 // EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
 var jsx_runtime = __webpack_require__(74848);
 ;// ./src/components/HomePage1/index.tsx
-
 
 
 
@@ -185,15 +182,13 @@ var tags = ["BTC", "MRC20", "MetaContract", "MVC"];
               onClick: function onClick() {
                 return _umi_production_exports.history.push("/wrapping");
               },
-              children: "Wrapping"
+              children: "Redeem WBTC \u2192 BTC"
             }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
               className: "button line",
               onClick: function onClick() {
-                message/* default */.Ay.info({
-                  content: "coming soon"
-                });
+                window.open("https://metaid.market/bridge", "_blank", "noopener,noreferrer");
               },
-              children: "Mapping"
+              children: "New Bridge (metaid.market)"
             })]
           }, "btns")]
         })
