@@ -42,15 +42,15 @@ export default () => {
                 className="button primary"
                 onClick={() => history.push("/wrapping")}
               >
-                Wrapping
+                Redeem WBTC → BTC
               </div>
               <div
                 className="button line"
                 onClick={() => {
-                  message.info({ content: "coming soon" });
+                  window.open("https://metaid.market/bridge", "_blank", "noopener,noreferrer");
                 }}
               >
-                Mapping
+                New Bridge (metaid.market)
               </div>
             </div>
           </QueueAnim>

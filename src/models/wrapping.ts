@@ -31,8 +31,9 @@ export default () => {
   const { network, feeRate } = useModel("wallet");
   const [chains] = useState<Chain[]>(defaultChains);
   const [chainType, setChainType] = useState<"from" | "to">();
-  const [fromChain, setFromChain] = useState<Chain>(defaultChains[0]);
-  const [toChain, setToChain] = useState<Chain>(defaultChains[1]);
+  // Sunset mode: default to MVC Network -> BTC Network (WBTC & legacy MVC FT redemption only)
+  const [fromChain, setFromChain] = useState<Chain>(defaultChains[1]);
+  const [toChain, setToChain] = useState<Chain>(defaultChains[0]);
   const [asset, setAsset] = useState<API.AssetItem>();
   const [assets, setAssets] = useState<API.AssetItem[]>([]);
   const [protocolType, setProtocolType] = useState<Protocol>("btc");

@@ -516,24 +516,19 @@ export default () => {
     }
   };
 
+  // Full Sunset Mode on octopus.space: ALL BTC -> MVC minting (BTC & MRC20) is permanently disabled.
+  // Only MVC -> BTC redemption (WBTC -> BTC and legacy MVC FT -> MRC20) remains open here.
   const isMintPaused = useMemo(() => {
-    if (bridgeType !== "mint") return false;
-    return Boolean(
-      AssetsInfo?.mintPaused || (asset && asset.isEnableMint === false)
-    );
-  }, [AssetsInfo, asset, bridgeType]);
+    if (bridgeType === "mint") return true;
+    return false;
+  }, [bridgeType]);
 
   const mintPausedMessage = useMemo(() => {
-    if (asset && asset.isEnableMint === false && asset.mintPausedMessage) {
-      return asset.mintPausedMessage;
-    }
     return (
       AssetsInfo?.mintPausedMessage ||
-      (asset && asset.isEnableMint === false && asset.network === "BTC"
-        ? "WBTC 兑换维护中，暂停 BTC → MVC 跨链"
-        : "该功能暂时关闭，重开时间请留意官方公告")
+      "Octopus Bridge is in redeem-only sunset mode. All BTC → MVC bridging has migrated to metaid.market/bridge."
     );
-  }, [AssetsInfo, asset]);
+  }, [AssetsInfo]);
 
   const mint = async () => {
     if (isMintPaused) {
@@ -692,6 +687,37 @@ export default () => {
 
   return (
     <div className="wrapPage">
+      <Alert
+        type="warning"
+        showIcon
+        style={{
+          maxWidth: 580,
+          width: "100%",
+          margin: "0 auto 16px",
+          borderRadius: 12,
+          background: "rgba(247, 147, 26, 0.12)",
+          border: "1px solid rgba(247, 147, 26, 0.45)",
+        }}
+        message={
+          <span style={{ fontWeight: 600, color: "#FFD180" }}>
+            Octopus Bridge Sunset Notice — Redeem-Only Mode (MVC → BTC)
+          </span>
+        }
+        description={
+          <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, lineHeight: 1.55 }}>
+            All <b>BTC → MVC</b> bridging (including <b>BTC → MBTC</b> and all <b>MRC20</b> assets) has permanently migrated to{" "}
+            <a
+              href="https://metaid.market/bridge"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#d4f66b", fontWeight: 600, textDecoration: "underline" }}
+            >
+              metaid.market/bridge
+            </a>
+            . Existing <b>WBTC</b> holders can continue redeeming <b>WBTC → BTC (1:1)</b> safely on this page.
+          </div>
+        }
+      />
       <Segmented
         className="protocolSegmented"
         value={protocolType}
@@ -710,7 +736,7 @@ export default () => {
       >
         <Spin spinning={!AssetsInfo}>
           <div className="title">
-            Wrapping
+            Legacy Redemption (MVC → BTC)
             <div
               className="imgwrap"
               style={{ background: colorBgBase, borderRadius }}
