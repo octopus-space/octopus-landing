@@ -105,6 +105,7 @@ export default () => {
     ErrorMsg,
     setErrorMsg,
     bridgeType,
+    hasMrc20Assets,
     mrc20Info,
     setMrc20Info,
   } = useModel("wrapping");
@@ -700,12 +701,12 @@ export default () => {
         }}
         message={
           <span style={{ fontWeight: 600, color: "#FFD180" }}>
-            Octopus Bridge Sunset Notice — Redeem-Only Mode (MVC → BTC)
+            Octopus Bridge Sunset Notice — WBTC v3 Redeem-Only Mode (MVC → BTC)
           </span>
         }
         description={
           <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, lineHeight: 1.55 }}>
-            All <b>BTC → MVC</b> bridging (including <b>BTC → MBTC</b> and all <b>MRC20</b> assets) has permanently migrated to{" "}
+            All <b>BTC → MVC</b> and <b>MRC20</b> bridging has permanently migrated to{" "}
             <a
               href="https://metaid.market/bridge"
               target="_blank"
@@ -714,21 +715,23 @@ export default () => {
             >
               metaid.market/bridge
             </a>
-            . Existing <b>WBTC</b> holders can continue redeeming <b>WBTC → BTC (1:1)</b> safely on this page.
+            . Existing <b>WBTC (v3)</b> holders can redeem <b>WBTC → BTC (1:1)</b> here. For sunset security, every redemption requires <b>manual operator review</b> after MVC confirmation before BTC payout is broadcast.
           </div>
         }
       />
-      <Segmented
-        className="protocolSegmented"
-        value={protocolType}
-        onChange={(value) => {
-          setProtocolType(value as any);
-          resetInput();
-        }}
-        options={SegOptions}
-        size={screens.xs ? "middle" : "large"}
-        block
-      />
+      {hasMrc20Assets && (
+        <Segmented
+          className="protocolSegmented"
+          value={protocolType}
+          onChange={(value) => {
+            setProtocolType(value as any);
+            resetInput();
+          }}
+          options={SegOptions}
+          size={screens.xs ? "middle" : "large"}
+          block
+        />
+      )}
       <Card
         className="wrappingCard"
         id="wrapping"
@@ -736,7 +739,9 @@ export default () => {
       >
         <Spin spinning={!AssetsInfo}>
           <div className="title">
-            Legacy Redemption (MVC → BTC)
+            {hasMrc20Assets
+              ? "Legacy Redemption (MVC → BTC)"
+              : "WBTC v3 Redemption (MVC → BTC)"}
             <div
               className="imgwrap"
               style={{ background: colorBgBase, borderRadius }}
@@ -1058,6 +1063,20 @@ export default () => {
             </div>
           )}
 
+          {bridgeType === "redeem" &&
+            protocolType === "btc" &&
+            feeQuote?.manualReviewRequired && (
+              <Alert
+                message="Manual Review Payout"
+                description={
+                  feeQuote.manualReviewPendingMessage ||
+                  "Your WBTC v3 redemption will enter manual security review after MVC confirmation. BTC will be sent to your address once approved by operators."
+                }
+                type="info"
+                style={{ marginTop: 20 }}
+                showIcon
+              />
+            )}
           {isMintPaused && (
             <Alert
               message={mintPausedMessage}
