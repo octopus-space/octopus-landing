@@ -81,6 +81,8 @@ declare namespace API {
     maxSingleMintAmount?: string | null;
     maxSingleRedeemAmount?: string | null;
     hotVaultReplenishingMessage?: string;
+    manualReviewRequired?: boolean;
+    manualReviewPendingMessage?: string;
     _originTokenId?: string;
   };
 
@@ -110,9 +112,12 @@ declare namespace API {
   }
 
   type HsitoryDetail = {
+    orderId?: string;
     amount: string;
     timestamp: string;
     status: PrepayOrderStatus;
+    stage?: string;
+    manualReviewStatus?: string | null;
     symbol: string;
     name: string;
     originTxid: string;

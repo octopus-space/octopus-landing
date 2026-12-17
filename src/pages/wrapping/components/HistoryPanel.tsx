@@ -51,12 +51,18 @@ export default ({ type }: { type: HistoryType }) => {
         const rawTs = Number(item.timestamp);
         const timeD =
           ((new Date().getTime() - rawTs * 1000) / 1000 / 60 / 20) * 100;
+        const isManualReviewPending =
+          item.status === "doing" &&
+          (item.stage === "pending_manual_review" ||
+            item.manualReviewStatus === "pending");
         item.progess =
           item.status === "success"
             ? 100
-            : timeD > 98
-              ? 98
-              : Math.max(5, Math.ceil(timeD));
+            : isManualReviewPending
+              ? 65
+              : timeD > 98
+                ? 98
+                : Math.max(5, Math.ceil(timeD));
         item.progess = item.status === "failed" ? 0 : item.progess;
         item.timestamp = prettyTimestamp(rawTs, true);
 
@@ -183,15 +189,39 @@ export default ({ type }: { type: HistoryType }) => {
             <div
               className="right"
               style={{
-                color: item.status === "success" ? "#8CFF95" : "#F7931A",
+                color:
+                  item.status === "success"
+                    ? "#8CFF95"
+                    : item.status === "failed"
+                      ? "#ff4d4f"
+                      : item.stage === "pending_manual_review" ||
+                          item.manualReviewStatus === "pending"
+                        ? "#FAAD14"
+                        : "#F7931A",
                 flexGrow: 1,
                 textAlign: "right",
               }}
             >
-              {item.status === "doing" ? "pending" : item.status}
+              {item.status === "doing" &&
+              (item.stage === "pending_manual_review" ||
+                item.manualReviewStatus === "pending")
+                ? "Pending Manual Review"
+                : item.status === "failed" &&
+                    item.manualReviewStatus === "rejected"
+                  ? "Rejected"
+                  : item.status === "doing"
+                    ? "pending"
+                    : item.status}
               <Progress
                 percent={item.progess}
                 size="small"
+                strokeColor={
+                  item.status === "doing" &&
+                  (item.stage === "pending_manual_review" ||
+                    item.manualReviewStatus === "pending")
+                    ? "#FAAD14"
+                    : undefined
+                }
                 status={
                   item.status === "failed"
                     ? "exception"

@@ -58,6 +58,18 @@ export default () => {
     return "redeem";
   }, [fromChain]);
 
+  const hasMrc20Assets = useMemo(() => {
+    return Boolean(
+      AssetsInfo?.assetList?.some((item) => item.network === "MRC20")
+    );
+  }, [AssetsInfo]);
+
+  useEffect(() => {
+    if (AssetsInfo && !hasMrc20Assets && protocolType === "mrc20") {
+      setProtocolType("btc");
+    }
+  }, [AssetsInfo, hasMrc20Assets, protocolType]);
+
   useEffect(() => {
     let didCancel = false;
     const fetchAssets = async () => {
@@ -219,6 +231,7 @@ export default () => {
     setErrorMsg,
     resetInput,
     bridgeType,
+    hasMrc20Assets,
     mrc20Info,
     setMrc20Info,
   };
