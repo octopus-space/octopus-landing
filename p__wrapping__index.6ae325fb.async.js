@@ -389,7 +389,8 @@ var size = 10;
       }
       var rawTs = Number(item.timestamp);
       var timeD = (new Date().getTime() - rawTs * 1000) / 1000 / 60 / 20 * 100;
-      item.progess = item.status === "success" ? 100 : timeD > 98 ? 98 : Math.max(5, Math.ceil(timeD));
+      var isManualReviewPending = item.status === "doing" && (item.stage === "pending_manual_review" || item.manualReviewStatus === "pending");
+      item.progess = item.status === "success" ? 100 : isManualReviewPending ? 65 : timeD > 98 ? 98 : Math.max(5, Math.ceil(timeD));
       item.progess = item.status === "failed" ? 0 : item.progess;
       item.timestamp = (0,utils/* prettyTimestamp */.V7)(rawTs, true);
       var currentToken = AssetsInfo.assetList.find(function (token) {
@@ -541,13 +542,14 @@ var size = 10;
           }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
             className: "right",
             style: {
-              color: item.status === "success" ? "#8CFF95" : "#F7931A",
+              color: item.status === "success" ? "#8CFF95" : item.status === "failed" ? "#ff4d4f" : item.stage === "pending_manual_review" || item.manualReviewStatus === "pending" ? "#FAAD14" : "#F7931A",
               flexGrow: 1,
               textAlign: "right"
             },
-            children: [item.status === "doing" ? "pending" : item.status, /*#__PURE__*/(0,jsx_runtime.jsx)(progress/* default */.A, {
+            children: [item.status === "doing" && (item.stage === "pending_manual_review" || item.manualReviewStatus === "pending") ? "Pending Manual Review" : item.status === "failed" && item.manualReviewStatus === "rejected" ? "Rejected" : item.status === "doing" ? "pending" : item.status, /*#__PURE__*/(0,jsx_runtime.jsx)(progress/* default */.A, {
               percent: item.progess,
               size: "small",
+              strokeColor: item.status === "doing" && (item.stage === "pending_manual_review" || item.manualReviewStatus === "pending") ? "#FAAD14" : undefined,
               status: item.status === "failed" ? "exception" : item.status === "success" ? "success" : "active"
             })]
           })]
@@ -1523,6 +1525,7 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
     ErrorMsg = _useModel2.ErrorMsg,
     setErrorMsg = _useModel2.setErrorMsg,
     bridgeType = _useModel2.bridgeType,
+    hasMrc20Assets = _useModel2.hasMrc20Assets,
     mrc20Info = _useModel2.mrc20Info,
     setMrc20Info = _useModel2.setMrc20Info;
   var _useState3 = (0,react.useState)(),
@@ -2132,7 +2135,7 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
           fontWeight: 600,
           color: "#FFD180"
         },
-        children: "Octopus Bridge Sunset Notice \u2014 Redeem-Only Mode (MVC \u2192 BTC)"
+        children: "Octopus Bridge Sunset Notice \u2014 WBTC v3 Redeem-Only Mode (MVC \u2192 BTC)"
       }),
       description: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         style: {
@@ -2142,11 +2145,9 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
         },
         children: ["All ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
           children: "BTC \u2192 MVC"
-        }), " bridging (including ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
-          children: "BTC \u2192 MBTC"
-        }), " and all ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+        }), " and ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
           children: "MRC20"
-        }), " assets) has permanently migrated to", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("a", {
+        }), " bridging has permanently migrated to", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("a", {
           href: "https://metaid.market/bridge",
           target: "_blank",
           rel: "noreferrer",
@@ -2157,12 +2158,14 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
           },
           children: "metaid.market/bridge"
         }), ". Existing ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
-          children: "WBTC"
-        }), " holders can continue redeeming ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "WBTC (v3)"
+        }), " holders can redeem ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
           children: "WBTC \u2192 BTC (1:1)"
-        }), " safely on this page."]
+        }), " here. For sunset security, every redemption requires ", /*#__PURE__*/(0,jsx_runtime.jsx)("b", {
+          children: "manual operator review"
+        }), " after MVC confirmation before BTC payout is broadcast."]
       })
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(segmented/* default */.A, {
+    }), hasMrc20Assets && /*#__PURE__*/(0,jsx_runtime.jsx)(segmented/* default */.A, {
       className: "protocolSegmented",
       value: protocolType,
       onChange: function onChange(value) {
@@ -2180,7 +2183,7 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
         spinning: !AssetsInfo,
         children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
           className: "title",
-          children: ["Legacy Redemption (MVC \u2192 BTC)", /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          children: [hasMrc20Assets ? "Legacy Redemption (MVC → BTC)" : "WBTC v3 Redemption (MVC → BTC)", /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
             className: "imgwrap",
             style: {
               background: colorBgBase,
@@ -2506,6 +2509,14 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
               })]
             })]
           })]
+        }), bridgeType === "redeem" && protocolType === "btc" && (feeQuote === null || feeQuote === void 0 ? void 0 : feeQuote.manualReviewRequired) && /*#__PURE__*/(0,jsx_runtime.jsx)(es_alert/* default */.A, {
+          message: "Manual Review Payout",
+          description: feeQuote.manualReviewPendingMessage || "Your WBTC v3 redemption will enter manual security review after MVC confirmation. BTC will be sent to your address once approved by operators.",
+          type: "info",
+          style: {
+            marginTop: 20
+          },
+          showIcon: true
         }), isMintPaused && /*#__PURE__*/(0,jsx_runtime.jsx)(es_alert/* default */.A, {
           message: mintPausedMessage,
           type: "warning",
