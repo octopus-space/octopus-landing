@@ -459,7 +459,17 @@ export default () => {
     return "";
   }, [bridgeType, protocolType, asset, amount, feeQuote?.maxSingleMintAmount]);
 
+  const isRedeemPaused = useMemo(
+    () => bridgeType === "redeem" && asset?.isEnableRedeem === false,
+    [bridgeType, asset]
+  );
+  const redeemPausedMessage = "系统升级中，请稍后再试";
+
   const redeem = async () => {
+    if (isRedeemPaused) {
+      message.warning(redeemPausedMessage);
+      return;
+    }
     if (!btcAddress || !asset || !network) return;
 
     try {
@@ -595,6 +605,14 @@ export default () => {
         },
       },
       {
+        condition: isRedeemPaused,
+        text: redeemPausedMessage,
+        type: "primary" as const,
+        onClick: () => {
+          message.warning(redeemPausedMessage);
+        },
+      },
+      {
         condition: Boolean(unsupportedBtcAddrMsg),
         text: "Switch BTC Address Type",
         type: "primary" as const,
@@ -641,6 +659,7 @@ export default () => {
     amount,
     balCheck,
     isMintPaused,
+    isRedeemPaused,
     mintPausedMessage,
     singleMintCapMsg,
     unsupportedBtcAddrMsg,
@@ -654,6 +673,10 @@ export default () => {
   const handleConfirm = () => {
     if (isMintPaused) {
       message.warning(mintPausedMessage);
+      return;
+    }
+    if (isRedeemPaused) {
+      message.warning(redeemPausedMessage);
       return;
     }
     if (unsupportedBtcAddrMsg) {
@@ -1080,6 +1103,14 @@ export default () => {
           {isMintPaused && (
             <Alert
               message={mintPausedMessage}
+              type="warning"
+              style={{ marginTop: 20 }}
+              showIcon
+            />
+          )}
+          {isRedeemPaused && (
+            <Alert
+              message={redeemPausedMessage}
               type="warning"
               style={{ marginTop: 20 }}
               showIcon
