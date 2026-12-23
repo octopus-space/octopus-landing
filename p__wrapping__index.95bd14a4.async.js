@@ -1840,95 +1840,106 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
     } catch (_unused4) {}
     return "";
   }, [bridgeType, protocolType, asset, amount, feeQuote === null || feeQuote === void 0 ? void 0 : feeQuote.maxSingleMintAmount]);
+  var isRedeemPaused = (0,react.useMemo)(function () {
+    return bridgeType === "redeem" && (asset === null || asset === void 0 ? void 0 : asset.isEnableRedeem) === false;
+  }, [bridgeType, asset]);
+  var redeemPausedMessage = "系统升级中，请稍后再试";
   var redeem = /*#__PURE__*/function () {
     var _ref2 = asyncToGenerator_default()( /*#__PURE__*/regeneratorRuntime_default()().mark(function _callee3() {
       var _yield$checkWalletAdd, status, addrErr, addressInfo, addressType, errMsg, replenishMsg;
       return regeneratorRuntime_default()().wrap(function _callee3$(_context3) {
         while (1) switch (_context3.prev = _context3.next) {
           case 0:
+            if (!isRedeemPaused) {
+              _context3.next = 3;
+              break;
+            }
+            message/* default */.Ay.warning(redeemPausedMessage);
+            return _context3.abrupt("return");
+          case 3:
             if (!(!btcAddress || !asset || !network)) {
-              _context3.next = 2;
+              _context3.next = 5;
               break;
             }
             return _context3.abrupt("return");
-          case 2:
-            _context3.prev = 2;
+          case 5:
+            _context3.prev = 5;
             setSubmitting(true);
-            _context3.next = 6;
+            _context3.next = 9;
             return (0,psbtBuild/* checkWalletAddress */.SB)(btcAddress);
-          case 6:
+          case 9:
             _yield$checkWalletAdd = _context3.sent;
             status = _yield$checkWalletAdd.status;
             addrErr = _yield$checkWalletAdd.message;
             if (status) {
-              _context3.next = 11;
+              _context3.next = 14;
               break;
             }
             throw new Error(addrErr);
-          case 11:
+          case 14:
             addressInfo = (0,utils/* determineAddressInfo */.AG)(btcAddress);
             addressType = addressInfo.toUpperCase();
             if (wrapping/* supportRedeemAddressType */.EX.includes(addressType)) {
-              _context3.next = 15;
+              _context3.next = 18;
               break;
             }
             throw new Error("Unsupported BTC address type (P2SH/3...). Please switch to Native Segwit (bc1q), Taproot (bc1p), or Legacy (1...) in Metalet.");
-          case 15:
-            if (!(protocolType === "btc")) {
-              _context3.next = 20;
-              break;
-            }
-            _context3.next = 18;
-            return (0,wrapping/* redeemBtc */.qO)((0,utils/* amountRaw */.Zc)(String(amount), asset.decimals), asset, addressType, network, AssetsInfo, feeRate);
           case 18:
-            _context3.next = 23;
-            break;
-          case 20:
-            if (!(protocolType === "mrc20")) {
+            if (!(protocolType === "btc")) {
               _context3.next = 23;
               break;
             }
-            _context3.next = 23;
-            return (0,wrapping/* redeemMrc20 */.rP)((0,utils/* amountRaw */.Zc)(String(amount), asset.decimals - asset.trimDecimals), asset, addressType, network, AssetsInfo, feeRate);
-          case 23:
-            setSuccessVisible(true);
+            _context3.next = 21;
+            return (0,wrapping/* redeemBtc */.qO)((0,utils/* amountRaw */.Zc)(String(amount), asset.decimals), asset, addressType, network, AssetsInfo, feeRate);
+          case 21:
             _context3.next = 26;
-            return getBal(true);
-          case 26:
-            _context3.next = 42;
             break;
-          case 28:
-            _context3.prev = 28;
-            _context3.t0 = _context3["catch"](2);
+          case 23:
+            if (!(protocolType === "mrc20")) {
+              _context3.next = 26;
+              break;
+            }
+            _context3.next = 26;
+            return (0,wrapping/* redeemMrc20 */.rP)((0,utils/* amountRaw */.Zc)(String(amount), asset.decimals - asset.trimDecimals), asset, addressType, network, AssetsInfo, feeRate);
+          case 26:
+            setSuccessVisible(true);
+            _context3.next = 29;
+            return getBal(true);
+          case 29:
+            _context3.next = 45;
+            break;
+          case 31:
+            _context3.prev = 31;
+            _context3.t0 = _context3["catch"](5);
             console.log(_context3.t0);
             errMsg = (0,wrapping/* extractApiErrorMessage */.VR)(_context3.t0);
             if (!(errMsg === "canceled")) {
-              _context3.next = 35;
+              _context3.next = 38;
               break;
             }
             message/* default */.Ay.info("Signing canceled");
             return _context3.abrupt("return");
-          case 35:
+          case 38:
             replenishMsg = (feeQuote === null || feeQuote === void 0 ? void 0 : feeQuote.hotVaultReplenishingMessage) || "系统冷钱包正在补充中，请稍后尝试";
             if (!(errMsg === replenishMsg || errMsg.includes("冷钱包正在补充"))) {
-              _context3.next = 41;
+              _context3.next = 44;
               break;
             }
             setConfirmProps(defaultConfirmProps);
             setErrorMsg(errMsg);
             message/* default */.Ay.warning(errMsg);
             return _context3.abrupt("return");
-          case 41:
+          case 44:
             message/* default */.Ay.error(errMsg);
-          case 42:
-            _context3.prev = 42;
-            setSubmitting(false);
-            return _context3.finish(42);
           case 45:
+            _context3.prev = 45;
+            setSubmitting(false);
+            return _context3.finish(45);
+          case 48:
           case "end":
             return _context3.stop();
         }
-      }, _callee3, null, [[2, 28, 42, 45]]);
+      }, _callee3, null, [[5, 31, 45, 48]]);
     }));
     return function redeem() {
       return _ref2.apply(this, arguments);
@@ -2044,6 +2055,13 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
         message/* default */.Ay.warning(mintPausedMessage);
       }
     }, {
+      condition: isRedeemPaused,
+      text: redeemPausedMessage,
+      type: "primary",
+      onClick: function onClick() {
+        message/* default */.Ay.warning(redeemPausedMessage);
+      }
+    }, {
       condition: Boolean(unsupportedBtcAddrMsg),
       text: "Switch BTC Address Type",
       type: "primary",
@@ -2080,7 +2098,7 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
         message/* default */.Ay.warning(balCheck);
       }
     }];
-  }, [ErrorMsg, amount, balCheck, isMintPaused, mintPausedMessage, singleMintCapMsg, unsupportedBtcAddrMsg]);
+  }, [ErrorMsg, amount, balCheck, isMintPaused, isRedeemPaused, mintPausedMessage, singleMintCapMsg, unsupportedBtcAddrMsg]);
   var handleSubmit = function handleSubmit() {
     if (bridgeType === "mint") return mint();
     if (bridgeType === "redeem") return redeem();
@@ -2088,6 +2106,10 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
   var handleConfirm = function handleConfirm() {
     if (isMintPaused) {
       message/* default */.Ay.warning(mintPausedMessage);
+      return;
+    }
+    if (isRedeemPaused) {
+      message/* default */.Ay.warning(redeemPausedMessage);
       return;
     }
     if (unsupportedBtcAddrMsg) {
@@ -2519,6 +2541,13 @@ var useBreakpoint = grid/* default */.Ay.useBreakpoint;
           showIcon: true
         }), isMintPaused && /*#__PURE__*/(0,jsx_runtime.jsx)(es_alert/* default */.A, {
           message: mintPausedMessage,
+          type: "warning",
+          style: {
+            marginTop: 20
+          },
+          showIcon: true
+        }), isRedeemPaused && /*#__PURE__*/(0,jsx_runtime.jsx)(es_alert/* default */.A, {
+          message: redeemPausedMessage,
           type: "warning",
           style: {
             marginTop: 20

@@ -8695,12 +8695,36 @@ function createHistory(opts) {
   if (opts.basename) {
     basename = opts.basename;
   }
+
+  // Keep direct overrides local to the exported history.
+  var overrides = {};
   history = _home_runner_work_octopus_landing_octopus_landing_node_modules_umijs_babel_preset_umi_node_modules_babel_runtime_helpers_objectSpread2_js__WEBPACK_IMPORTED_MODULE_1___default()(_home_runner_work_octopus_landing_octopus_landing_node_modules_umijs_babel_preset_umi_node_modules_babel_runtime_helpers_objectSpread2_js__WEBPACK_IMPORTED_MODULE_1___default()({}, h), {}, {
     push: function push(to, state) {
       h.push(patchTo(to, h), state);
     },
     replace: function replace(to, state) {
       h.replace(patchTo(to, h), state);
+    },
+    get go() {
+      var _overrides$go;
+      return (_overrides$go = overrides.go) !== null && _overrides$go !== void 0 ? _overrides$go : h.go;
+    },
+    set go(value) {
+      overrides.go = value;
+    },
+    get back() {
+      var _overrides$back;
+      return (_overrides$back = overrides.back) !== null && _overrides$back !== void 0 ? _overrides$back : h.back;
+    },
+    set back(value) {
+      overrides.back = value;
+    },
+    get forward() {
+      var _overrides$forward;
+      return (_overrides$forward = overrides.forward) !== null && _overrides$forward !== void 0 ? _overrides$forward : h.forward;
+    },
+    set forward(value) {
+      overrides.forward = value;
     },
     get location() {
       return h.location;
@@ -11300,7 +11324,7 @@ function request_useRequest(service) {
   var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   return useUmiRequest(service, _objectSpread({
     formatResult: function formatResult(result) {
-      return result === null || result === void 0 ? void 0 : result.data;
+      return result === null || result === void 0 ? void 0 : result["data"];
     },
     requestMethod: function requestMethod(requestOptions) {
       if (typeof requestOptions === 'string') {
@@ -169827,7 +169851,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"2.16.840.1.101.3.4.1.1":"aes-128-ecb
 /******/ 	
 /******/ 	/* webpack/runtime/get javascript chunk filename */
 /******/ 	// This function allow to reference async chunks
-/******/ 	__webpack_require__.u = function(chunkId) { return ({"73":"p__index","266":"layouts__index","807":"p__wrapping__index"}[chunkId] || chunkId) + "." + {"73":"949b3921","146":"00c029d7","266":"6e82bb2a","299":"548b4e72","639":"719fd85f","807":"6ae325fb"}[chunkId] + ".async.js"; };
+/******/ 	__webpack_require__.u = function(chunkId) { return ({"73":"p__index","266":"layouts__index","807":"p__wrapping__index"}[chunkId] || chunkId) + "." + {"73":"949b3921","146":"00c029d7","266":"6e82bb2a","299":"548b4e72","639":"719fd85f","807":"95bd14a4"}[chunkId] + ".async.js"; };
 /******/ 	
 /******/ 	/* webpack/runtime/get mini-css chunk filename */
 /******/ 	// This function allow to reference async chunks
@@ -171574,14 +171598,16 @@ var getBrowser = function getBrowser(opts, routesElement) {
     var latestServerLoads = (0,react.useRef)(new Map());
     var activeFallbackRoutes = (0,react.useRef)(undefined);
     var handleRouteChange = (0,react.useCallback)(function (id) {
-      var _matchRoutes;
       var source = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'preload';
       // Patched routes has to id
-      var matchedRouteIds = (((_matchRoutes = (0,react_router/* matchRoutes */.ue)(clientRoutes, id, basename)) === null || _matchRoutes === void 0 ? void 0 : _matchRoutes.map(
+      var matchedRoutes = ((0,react_router/* matchRoutes */.ue)(clientRoutes, id, basename) || []).filter(function (route) {
+        return Boolean(route.route.id);
+      });
+      var matchedRouteIds = matchedRoutes.map(
       // @ts-ignore
       function (route) {
         return route.route.id;
-      })) || []).filter(Boolean);
+      });
       var initialData = window.__UMI_LOADER_DATA__;
       var fallbackRoutes = !initialData && source !== 'preload' ? new Set(matchedRouteIds.filter(function (id) {
         var _opts$routes$id;
@@ -171611,8 +171637,11 @@ var getBrowser = function getBrowser(opts, routesElement) {
           });
         }
       };
-      matchedRouteIds.forEach(function (id) {
+      matchedRoutes.forEach(function (matchedRoute) {
         var _opts$routes$id2, _opts$routes$id3, _activeFallbackRoutes;
+        // @ts-ignore
+        var id = matchedRoute.route.id;
+        var params = matchedRoute.params;
         // preload lazy component
         // window.__umi_route_prefetch__ is available when routePrefetch and manifest config is enabled
         if (window.__umi_route_prefetch__) {
@@ -171671,7 +171700,8 @@ var getBrowser = function getBrowser(opts, routesElement) {
             // Preserve the timing of client-loader request preparation.
             serverLoader: function serverLoader() {
               return fetchData(publishRouteData);
-            }
+            },
+            params: params
           }).then(function (data) {
             // A newer navigation can match the same route ID.
             setClientLoaderData(function (current) {
@@ -171934,7 +171964,7 @@ function _render() {
 render();
 if (typeof window !== 'undefined') {
   window.g_umi = {
-    version: '4.7.46'
+    version: '4.7.49'
   };
 }
 }();
